@@ -1,0 +1,41 @@
+<div>
+  <h1 class="text-xl font-bold mb-6 hidden md:block">Simbiotik</h1>
+
+  <ul class="space-y-2">
+    @for (route of menu; track route) {
+      <li>
+        <a
+          [routerLink]="route.path"
+          routerLinkActive="bg-gray-200"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 transition-colors"
+          (click)="handleItemClick()"
+        >
+          <ng-container [ngSwitch]="route.iconKey">
+            <svg *ngSwitchCase="'weather'" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M3 15a4 4 0 01.88-7.903A6.002 6.002 0 0115 9h1a4 4 0 010 8H5a4 4 0 01-2-7.528" />
+            </svg>
+            <svg *ngSwitchCase="'todo'" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M5 13l4 4L19 7M5 6h14M5 12h14M5 18h14" />
+            </svg>
+            <svg *ngSwitchCase="'map'" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9 20l-5.447-2.724A2 2 0 013 15.382V5.618a2 2 0 011.553-1.948L9 2m0 0l6 3m-6-3v18m6-15l5.447 2.724A2 2 0 0121 8.618v9.764a2 2 0 01-1.553 1.948L15 22m0 0V4" />
+            </svg>
+            <svg *ngSwitchDefault class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </ng-container>
+
+          <span class="truncate">{{ route.data?.['moduleName'] }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+</div>

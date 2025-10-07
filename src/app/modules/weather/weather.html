@@ -1,0 +1,75 @@
+<div *ngIf="loading" class="loader bg-blue-500 text-white p-2 rounded text-center">
+  Loading weather data...
+</div>
+
+<div *ngIf="error" class="flex items-center bg-yellow-400 text-black p-2 rounded">
+  <span class="mr-2">Failed to fetch weather data</span>
+  <button
+    (click)="retryWeather()"
+    class="bg-yellow-600 p-2 rounded hover:bg-yellow-700 transition"
+    aria-label="Retry"
+  >
+    🔄
+  </button>
+</div>
+
+<div class="p-6 mx-auto" *ngIf="!loading && !error">
+  <div class="flex items-center gap-2 mb-6">
+    <input
+      type="text"
+      placeholder="Search city..."
+      [(ngModel)]="searchQuery"
+      class="border border-gray-300 rounded-md px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-400"
+      (keyup.enter)="onSearch()"
+    />
+    <button
+      (click)="onSearch()"
+      class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition"
+    >
+      Search
+    </button>
+  </div>
+
+  <ng-container *ngIf="currentWeather">
+    <h2 class="text-2xl font-semibold text-gray-800 mb-4 text-center">
+      🌆 {{ currentCity }}
+    </h2>
+
+    <div class="w-full flex justify-center">
+      <div
+        class="w-[85%] sm:w-[75%] md:w-1/2 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-2xl p-6 flex items-center justify-between shadow-lg mb-8"
+      >
+        <div>
+          <h3 class="text-xl font-semibold mb-1">Current Weather</h3>
+          <p class="text-sm opacity-80">{{ currentWeather.description | titlecase }}</p>
+          <p class="text-4xl font-bold mt-2">{{ currentWeather.temp }}°C</p>
+          <p class="text-sm mt-1">Feels like: {{ currentWeather.feels_like }}°C</p>
+          <p class="text-xs mt-2">🌍 {{ currentWeather.city }}, {{ currentWeather.country }}</p>
+        </div>
+        <div>
+          <img [src]="currentWeather.icon" alt="weather icon" class="w-20 h-20" />
+        </div>
+      </div>
+    </div>
+
+    <h3 class="text-xl font-semibold mb-4 text-gray-700">Average temp for next days (Forecast)</h3>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+      <div
+        *ngFor="let f of getForecastAverages()"
+        class="bg-white rounded-xl shadow p-4 text-center hover:scale-105 transition-transform duration-200 border"
+      >
+        <p class="text-gray-600 font-medium">{{ f.date | date: 'MMM d' }}</p>
+        <p class="text-2xl font-bold text-blue-600 mt-2">{{ f.avgTemp }}°C</p>
+      </div>
+    </div>
+
+    <h3 class="text-xl font-semibold mb-4 text-gray-700">Average temp for last 7 days</h3>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div *ngFor="let day of last7DaysData" class="bg-white rounded-xl shadow p-4 text-center">
+        <p class="text-gray-600 font-medium">{{ day.date }}</p>
+        <p *ngIf="day.avgTemp !== null">{{ day.avgTemp }}°C</p>
+        <p *ngIf="day.avgTemp === null">No data</p>
+      </div>
+    </div>
+  </ng-container>
+</div>

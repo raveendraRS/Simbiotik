@@ -1,0 +1,85 @@
+<div class="bg-gray-50 min-h-screen p-4">
+  <h1 class="text-2xl font-bold mb-4 text-gray-800">Todos</h1>
+
+  <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <input
+      type="text"
+      (input)="onSearch($event)"
+      placeholder="Search todos..."
+      class="w-full sm:w-1/2 border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+    />
+
+    <button class="bg-blue-500 px-4 py-2 rounded text-white hover:bg-blue-600" (click)="addTodo($event)">
+      Add Todo
+    </button>
+  </div>
+
+  <div class="md:hidden space-y-4">
+    <div *ngFor="let todo of dataSource.filteredData" class="bg-white p-4 rounded shadow border">
+      <div><strong>ID:</strong> {{ todo.id }}</div>
+      <div><strong>Title:</strong> {{ todo.title }}</div>
+      <div><strong>Description:</strong> {{ todo.description }}</div>
+      <div>
+        <strong>Status:</strong>
+        <span [ngClass]="todo.isCompleted ? 'text-green-600 font-semibold' : 'text-red-600 font-semibold'">
+          {{ todo.isCompleted ? '✅ Done' : '❌ Pending' }}
+        </span>
+      </div>
+      <div class="mt-2">
+        <button class="bg-blue-600 rounded px-3 py-1 text-white" (click)="editTodo($event, todo)">Edit</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hidden md:block overflow-x-auto border border-gray-200 rounded-lg shadow-md max-h-[400px] overflow-y-auto bg-white">
+    <table mat-table [dataSource]="dataSource" class="min-w-full divide-y divide-gray-200">
+      
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef class="px-4 py-2 bg-gray-100 text-left sticky top-0 z-10"> ID </th>
+        <td mat-cell *matCellDef="let todo" class="px-4 py-2"> {{ todo.id }} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef class="px-4 py-2 bg-gray-100 text-left sticky top-0 z-10"> Title </th>
+        <td mat-cell *matCellDef="let todo" class="px-4 py-2"> {{ todo.title }} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="description">
+        <th mat-header-cell *matHeaderCellDef class="px-4 py-2 bg-gray-100 text-left sticky top-0 z-10"> Description </th>
+        <td mat-cell *matCellDef="let todo" class="px-4 py-2"> {{ todo.description }} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="isCompleted">
+        <th mat-header-cell *matHeaderCellDef class="px-4 py-2 bg-gray-100 text-left sticky top-0 z-10"> Status </th>
+        <td mat-cell *matCellDef="let todo" class="px-4 py-2">
+          <span [ngClass]="todo.isCompleted ? 'text-green-600 font-semibold' : 'text-red-600 font-semibold'">
+            {{ todo.isCompleted ? '✅ Done' : '❌ Pending' }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="action">
+        <th mat-header-cell *matHeaderCellDef class="px-4 py-2 bg-gray-100 text-left sticky top-0 z-10"> Action </th>
+        <td mat-cell *matCellDef="let todo" class="px-4 py-2">
+          <button class="bg-blue-600 rounded px-3 py-1 text-white" (click)="editTodo($event, todo)">Edit</button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns" class="bg-gray-100"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns" class="hover:bg-gray-100 transition-colors duration-200" (click)="onRowClick(row)"></tr>
+
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell px-4 py-2" colspan="4">No data matching the filter</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="mt-4 flex justify-end">
+    <mat-paginator
+      class="bg-gray-100 rounded"
+      [pageSize]="5"
+      [pageSizeOptions]="[5, 10, 20]"
+      aria-label="Select page">
+    </mat-paginator>
+  </div>
+</div>
