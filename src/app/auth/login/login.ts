@@ -44,7 +44,7 @@ export class Login {
       next: (res) => {
         localStorage.setItem('token', res.accessToken);
         this.router.navigateByUrl('home');
-      },
+      }, 
       error: (err) => {
         console.error(err);
       }

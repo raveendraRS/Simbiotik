@@ -15,7 +15,7 @@ import { environment } from '../../../environments/environment.dev';
 export class MapRoutingComponent implements AfterViewInit , OnInit{
   map: any;
   showRouteForm:boolean = false;
-fromSubject:Subject<any> = new  Subject();
+fromSubject:Subject<any> = new  Subject(); 
 toSubject:Subject<any> = new  Subject();
   fromSuggestions: any[] = [];
   toSuggestions: any[] = [];
@@ -27,15 +27,15 @@ toSubject:Subject<any> = new  Subject();
   toMarker !: L.Marker<any> | null; 
   fromIcon = L.icon({
   iconUrl: environment.mapfromIcon, 
-  iconSize: [32, 32],               // size of the icon
-  iconAnchor: [16, 32],             // point of the icon which will correspond to marker's location
-  popupAnchor: [0, -32]             // point from which the popup should open relative to the iconAnchor
+  iconSize: [32, 32],              
+  iconAnchor: [16, 32],             
+  popupAnchor: [0, -32]            
 });
   toIcon = L.icon({
   iconUrl: environment.mapToIcon,
-  iconSize: [32, 32],               // size of the icon
-  iconAnchor: [16, 32],             // point of the icon which will correspond to marker's location
-  popupAnchor: [0, -32]             // point from which the popup should open relative to the iconAnchor
+  iconSize: [32, 32],               
+  iconAnchor: [16, 32],             
+  popupAnchor: [0, -32]             
 });
 
   constructor(private mapService:MapService) {
@@ -83,16 +83,12 @@ toSubject:Subject<any> = new  Subject();
 
   onFromInput(event:any){
     this.fromSubject.next(event.target.value)
-//   this.mapService.searchLocation(event.target.value).subscribe({
- 
-// })
   }
   onToInput(event:any){
    this.toSubject.next(event.target.value)
   }
 
   getRoute(){
-  // console.log(this.fromLocation , this.toLocation)
   if (this.routeLayer) {
       this.map.removeLayer(this.routeLayer);
     }
@@ -120,7 +116,7 @@ toSubject:Subject<any> = new  Subject();
 
   ngAfterViewInit(): void {
     // initialize map
-    this.map = L.map('map', { center: [12.9716, 77.5946], zoom: 12 }); // default Bengaluru
+    this.map = L.map('map', { center: [12.9716, 77.5946], zoom: 12 }); 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; OpenStreetMap contributors'
@@ -135,15 +131,11 @@ toSubject:Subject<any> = new  Subject();
     this.fromSuggestions = [];
       this.fromMarker = L.marker([selectedPlace.lat, selectedPlace.lon], { icon: this.fromIcon }).addTo(this.map);
       this.fromMarker.bindPopup('From: ' + selectedPlace.display_name).openPopup();
-    // this.map.setView([selectedPlace.lat, selectedPlace.lon], 13);
-    // L.marker([selectedPlace.lat, selectedPlace.lon]).addTo(this.map).bindPopup('From').openPopup();
   }else{
     this.toLocation = selectedPlace;
     this.toSuggestions = [];
      this.toMarker = L.marker([selectedPlace.lat, selectedPlace.lon], { icon: this.toIcon }).addTo(this.map);
       this.toMarker.bindPopup('To: ' + selectedPlace.display_name).openPopup();
-    // this.map.setView([selectedPlace.lat, selectedPlace.lon], 13);
-    // L.marker([selectedPlace.lat, selectedPlace.lon]).addTo(this.map).bindPopup('To').openPopup();
 
   }
 
@@ -158,7 +150,6 @@ toSubject:Subject<any> = new  Subject();
   this.toSuggestions = [];
   this.fromLocation = undefined;
   this.toLocation = undefined;
-  // Remove markers
 if (this.fromMarker) {
   this.fromMarker.remove();
   this.fromMarker = null;

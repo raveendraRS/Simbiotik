@@ -8,7 +8,7 @@ import { environment } from '../../../../environments/environment.dev';
 })
 export class MapService {
 
-  constructor(private http:HttpClient) { }
+  constructor(private http:HttpClient) { } 
 
    searchLocation(query: string): Observable<any> {
     return this.http.get(environment.mapBaseUrl+'/search', {
